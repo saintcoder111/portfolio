@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>AVIATOR — агентство недвижимости в Москве</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AVIATOR — купля, продажа, обмен, аренда жилой и коммерческой недвижимости Москвы и области, помощь в получении ипотеки.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="modal" id="callback-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-content-wide">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h2 class="modal-title">Заказать звонок</h2>
+        <div id="modal-form-slot"></div>
+    </div>
+</div>
+
+<div class="modal" id="callback-success">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-success">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h2>Ожидайте звонка</h2>
+        <p>Наш сотрудник вам перезвонит в ближайшее время.</p>
+        <div class="success-icon">
+            <img src="../icons8-одобрено.gif" alt="Успешно">
+        </div>
+    </div>
+</div>
+
+<body>
+
+<header class="topbar">
+    <div class="container topbar-inner">
+        <div class="topbar-links">
+            <a href="#about">О компании</a>
+            <a href="../reviews/reviews.html">Отзывы</a>
+            <div class="career-dropdown">
+                <a href="#" class="career-trigger">Карьера</a>
+                <div class="career-menu">
+                    <div class="career-menu-inner">
+                        <a href="#">Работа в AVIATOR</a>
+                        <a href="#">Вакансии на карте</a>
+                        <a href="#">Учебно-методический центр</a>
+                        <a href="#">Истории успеха</a>
+                    </div>
+                </div>
+            </div>
+            <a href="../offices/offices.html">Наши офисы</a>
+        </div>
+
+        <div class="topbar-right">
+            <a href="tel:+74950000000" class="topbar-phone">+7 (495) 000‑00‑00</a>
+            <a href="#contact" class="topbar-call" id="callback-open">Заказать звонок</a>
+        </div>
+    </div>
+</header>
+
+<header class="main-header">
+    <div class="container main-header-inner">
+        <div class="logo">AVIATOR<span>Недвижимость</span></div>
+        <nav class="main-nav">
+            <a href="#catalog">Каталог продажи</a>
+            <a href="../rent/rent.html">Арендовать недвижимость</a>
+            <a href="#newbuild">Новостройки</a>
+            <a href="#country">Коттеджные поселки</a>
+            <a href="#commercial">Коммерческая</a>
+</nav>
+
+</header>
+
+<section class="hero hero-exchange">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <p class="hero-tag">СПЕЦПРЕДЛОЖЕНИЕ</p>
+            <h1>Обмен квартир: быстро, выгодно, безопасно</h1>
+            <p>AVIATOR сопровождает полный цикл сделки: оценка вашей квартиры, подбор нового варианта, организация обмена и юридическое сопровождение.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn" id="exchange-open">Оставить заявку на обмен</a>
+                <a href="#catalog" class="btn btn-outline">Посмотреть варианты</a>
+            </div>
+        </div>
+       <div class="hero-panel">
+    <h2>Кому помогает AVIATOR</h2>
+
+    <div class="hero-tabs" id="client-tabs">
+        <button class="hero-tab hero-tab-active" data-target="buyers">Покупателям</button>
+        <button class="hero-tab" data-target="owners">Владельцам</button>
+        <button class="hero-tab" data-target="renters">Арендаторам</button>
+        <button class="hero-tab" data-target="developers">Застройщикам</button>
+    </div>
+
+    <ul class="hero-list hero-list-active" data-tab="buyers">
+        <li>Покупка квартир и комнат</li>
+        <li>Квартиры в новостройках</li>
+        <li>Загородная недвижимость</li>
+        <li>Помощь в получении ипотеки</li>
+        <li>Правовой сертификат</li>
+        <li>Коммерческая недвижимость</li>
+        <li>Возврат налогов</li>
+    </ul>
+
+    <ul class="hero-list" data-tab="owners">
+        <li>Продать квартиру, комнату</li>
+        <li>Загородная недвижимость</li>
+        <li>Обмен квартир</li>
+        <li>Срочный выкуп квартиры</li>
+        <li>Сдать квартиру или комнату</li>
+        <li>Сдать дачу, дом, коттедж</li>
+        <li>Оценка недвижимости</li>
+        <li>Коммерческая недвижимость</li>
+    </ul>
+
+    <ul class="hero-list" data-tab="renters">
+        <li>Квартиры и комнаты</li>
+        <li>Аренда коттеджей</li>
+        <li>Нежилые помещения</li>
+    </ul>
+
+
+    <ul class="hero-list" data-tab="developers">
+        <li>Девелоперский консалтинг загородной недвижимости</li>
+        <li>Управление продажами коттеджного поселка</li>
+        <li>Управление продажами жилого комплекса</li>
+    </ul>
+</div>
+
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="container">
+        <h2>Агентство недвижимости AVIATOR — риелторские услуги в Москве и области</h2>
+        <p class="section-lead">
+            AVIATOR помогает с покупкой, продажей, обменом и арендой жилой и коммерческой недвижимости Москвы и Подмосковья,
+            а также с оформлением ипотеки и юридическим сопровождением сделок.
+        </p>
+        <div class="about-grid">
+            <a href="#catalog" class="about-link">Квартиры и комнаты</a>
+            <a href="#newbuild" class="about-link">Новостройки</a>
+            <a href="#rent" class="about-link">Аренда квартир и комнат</a>
+            <a href="#country" class="about-link">Коттеджи, таунхаусы, участки</a>
+            <a href="#commercial" class="about-link">Коммерческая недвижимость</a>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section section-gray">
+    <div class="container">
+        <h2>Услуги, спецпредложения и мероприятия AVIATOR</h2>
+        <div class="cards cards-3">
+            <article class="card promo">
+                <h3>Оценка недвижимости</h3>
+                <p>Экспертная оценка стоимости квартиры, дома, участка или коммерческого объекта перед продажей или обменом.</p>
+                <a href="#contact" class="card-link">Заказать оценку</a>
+            </article>
+            <article class="card promo">
+                <h3>Выгодный обмен</h3>
+                <p>Обмен по ипотеке, большая база квартир AVIATOR и тщательная юридическая проверка каждой сделки.</p>
+                <a href="#contact" class="card-link">Оставить заявку</a>
+            </article>
+            <article class="card promo">
+                <h3>Новостройки со скидками</h3>
+                <p>Подбор квартир от надёжных застройщиков, действующие скидки и спецусловия для клиентов AVIATOR.</p>
+                <a href="#newbuild" class="card-link">Смотреть новостройки</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="catalog" class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Каталог недвижимости AVIATOR</h2>
+        </div>
+
+        <div class="tabs" id="catalog-tabs">
+            <button class="tab tab-active" data-target="secondary">Квартиры и комнаты</button>
+            <button class="tab" data-target="newbuild">Новостройки</button>
+            <button class="tab" data-target="rent">Аренда квартир и комнат</button>
+            <button class="tab" data-target="country">Загородная</button>
+            <button class="tab" data-target="commercial">Коммерческая</button>
+        </div>
+
+        <!-- Описание вкладок -->
+        <p class="catalog-desc catalog-desc-active" data-tab="secondary">
+            Предлагаем квартиры и комнаты на вторичном рынке во всех районах Москвы и Подмосковья.
+        </p>
+
+        <p class="catalog-desc" data-tab="newbuild">
+            Квартиры в надёжных новостройках Москвы и области от ведущих застройщиков.
+        </p>
+
+        <p class="catalog-desc" data-tab="rent">
+            Аренда квартир и комнат любого класса во всех районах Москвы и Подмосковья.
+        </p>
+
+        <p class="catalog-desc" data-tab="country">
+            Участки, дома и коттеджи во всех направлениях Подмосковья.
+        </p>
+
+        <p class="catalog-desc" data-tab="commercial">
+            Офисные, торговые и складские помещения в бизнес-центрах Москвы.
+        </p>
+
+        <!-- ВКЛАДКА: Квартиры и комнаты -->
+        <div class="catalog-list catalog-list-active" data-tab="secondary">
+            <div class="cards cards-4">
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">1‑комн. кв., Москва, Рябиновая ул., д. 45, к. 2</a>
+                        <p class="card-price">4 650 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">1‑комн. кв., Москва, Новопресненский пер., д. 7, к. 2</a>
+                        <p class="card-price">5 500 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">1‑комн. кв., Москва, Первомайская ул., д. 126</a>
+                        <p class="card-price">6 500 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">1‑комн. кв., Москва, Подъёмная ул., д. 14</a>
+                        <p class="card-price">7 000 000 ₽</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: Новостройки -->
+        <div class="catalog-list" data-tab="newbuild">
+            <div class="cards cards-4">
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Москва, Зорге ул., д. 1, ЖК «Рихард»</a>
+                        <p class="card-price">Цена по запросу</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Мытищи, Стрелковый 1‑й пер., ЖК «Мытищи Парк»</a>
+                        <p class="card-price">от 6 000 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Тучково, Московская ул., ЖК «Московреский»</a>
+                        <p class="card-price">от 4 800 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Москва, Маршала Рыбалко ул., ЖК «Маршал»</a>
+                        <p class="card-price">от 21 600 000 ₽</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: Аренда -->
+        <div class="catalog-list" data-tab="rent">
+            <div class="cards cards-4">
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">1‑комн. кв., Чечёрский проезд</a>
+                        <p class="card-price">35 000 ₽ / мес</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">3‑комн. кв., Смоленский 1‑й пер.</a>
+                        <p class="card-price">220 000 ₽ / мес</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">3‑комн. кв., пр‑кт Маршала Жукова</a>
+                        <p class="card-price">350 000 ₽ / мес</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">3‑комн. кв., Комсомольский пр‑кт</a>
+                        <p class="card-price">230 000 ₽ / мес</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: Загородная -->
+        <div class="catalog-list" data-tab="country">
+            <div class="cards cards-4">
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">КП Новорижский, участок / коттедж</a>
+                        <p class="card-price">Цена по запросу</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">КП Ренессанс Парк, коттедж</a>
+                        <p class="card-price">от 130 000 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">КП Резиденция Булатово, коттедж</a>
+                        <p class="card-price">от 16 600 000 ₽</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА: Коммерческая -->
+        <div class="catalog-list" data-tab="commercial">
+            <div class="cards cards-4">
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Торговля и сервис, 680 м², м. Речной вокзал</a>
+                        <p class="card-price">258 000 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Торговля и сервис, 398 м², м. Нагатинская</a>
+                        <p class="card-price">220 000 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Свободного назначения, 492 м², м. Электрозаводская</a>
+                        <p class="card-price">206 000 000 ₽</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-body">
+                        <a href="#" class="card-title">Свободного назначения, 222 м², м. Лубянка</a>
+                        <p class="card-price">200 000 000 ₽</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="digest" class="section">
+    <div class="container digest">
+        <div>
+            <h2>Дайджест новостей AVIATOR</h2>
+            <p>Аналитика рынка, мнения экспертов, мероприятия, акции и спецпредложения.</p>
+        </div>
+        <form class="digest-form">
+            <input type="email" placeholder="Ваш e‑mail" required>
+            <button class="btn" type="submit">Подписаться</button>
+        </form>
+    </div>
+</section>
+
+<section id="legal" class="section section-accent">
+    <div class="container two-columns">
+        <div>
+            <h2>Продажа недвижимости в Москве и Подмосковье</h2>
+            <p>Агентство AVIATOR предоставляет риелторские услуги в ключевых сегментах рынка: покупка и продажа городского и загородного жилья, аренда, коммерческая недвижимость.</p>
+            <p>Специалисты AVIATOR помогут подобрать оптимальный объект и оформить сделку купли‑продажи максимально надёжно и быстро.</p>
+        </div>
+        <div>
+            <h3>Юридическая помощь AVIATOR</h3>
+            <p>Мы проводим экспертную проверку юридической чистоты всех объектов и предоставляем бесплатные консультации клиентам AVIATOR.</p>
+            <p class="legal-phone">Бесплатные консультации<br><a href="tel:+74950000000">+7 (495) 000‑00‑00</a></p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section section-dark">
+    <div class="container two-columns">
+        <div>
+            <h2>Оставьте заявку в AVIATOR</h2>
+            <p>Расскажите, какая услуга вам нужна — специалист AVIATOR свяжется с вами и ответит на вопросы по недвижимости.</p>
+            <ul class="contact-info">
+                <li>Телефон: <a href="tel:+74950000000">+7 (495) 000‑00‑00</a></li>
+                <li>Email: <a href="mailto:info@aviator-estate.ru">info@aviator-estate.ru</a></li>
+                <li>Адрес: Москва, ул. Примерная, д. 3</li>
+            </ul>
+        </div>
+        <form class="contact-form" id="main-contact-form">
+            <label>Имя
+                <input type="text" required placeholder="Как к вам обращаться?">
+            </label>
+            <label>Телефон
+                 <input type="tel" name="phone" required placeholder="+7 ___ ___‑__‑__">
+            </label>
+
+            <label>Услуга
+                <select>
+                    <option>Покупка</option>
+                    <option>Продажа</option>
+                    <option>Обмен</option>
+                    <option>Аренда</option>
+                    <option>Консультация</option>
+                </select>
+            </label>
+            <label>Комментарий
+                <textarea rows="3" placeholder="Опишите ваш вопрос"></textarea>
+            </label>
+            <button type="submit" class="btn btn-full">Отправить заявку</button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+        </form>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-col">
+            <p>© 2026, AVIATOR‑Недвижимость</p>
+            <p>Адрес для корреспонденции: 105318, г. Москва, ул. Примерная, д. 3</p>
+        </div>
+        <div class="footer-col">
+            <a href="#">Ограничение ответственности</a>
+            <a href="#">Политика конфиденциальности</a>
+        </div>
+        <div class="footer-col">
+            <p>AVIATOR в социальных сетях:</p>
+            <div class="footer-socials">
+                <a href="#">VK</a>
+                <a href="#">TG</a>
+            </div>
+        </div>
+    </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

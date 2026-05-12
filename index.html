@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Портфолио — Full‑stack / Frontend разработчик</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="bg-layer"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Saint</div>
+    <nav class="main-nav">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn-outline">Связаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">Full‑stack / Frontend разработчик</div>
+        <h1>Делаю продуманные веб‑приложения от идеи до продакшена</h1>
+        <p class="hero-sub">
+          Разрабатываю интерфейсы и backend‑часть: от лендингов и корпоративных сайтов до
+          веб‑приложений с авторизацией и админ-панелями.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn">Смотреть проекты</a>
+          <a href="#contact" class="btn btn-outline">Обсудить задачу</a>
+        </div>
+        <div class="hero-meta">
+          <span>Frontend: React / Vue / JS</span>
+          <span>Backend: Node.js / Express</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>Чем могу быть полезен</h2>
+        <ul>
+          <li>Адаптивная верстка и аккуратный UI</li>
+          <li>Интеграция с API, авторизация, личные кабинеты</li>
+          <li>Развёртывание на Vercel / Netlify / GitHub Pages</li>
+          <li>Поддержка и доработка существующих проектов</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">Обо мне</h2>
+      <p class="section-lead">
+        Здравствуй, мне 16 лет, я фронтенд‑разработчик из Москвы. Уже около пяти лет занимаюсь
+        веб‑разработкой: профессионально владею HTML, CSS и JavaScript, а также использую Python для
+        автоматизации и вспомогательных задач. Уверенно работаю с современным фронтенд‑стеком, уделяю
+        внимание архитектуре проектов, качеству кода и удобству интерфейсов для пользователя.
+      </p>
+      <div class="pill-row">
+        <span class="pill">Работаю под реальные задачи бизнеса</span>
+        <span class="pill">Читабельный и поддерживаемый код</span>
+        <span class="pill">Фокус на UX и скорости</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section section-border">
+    <div class="container">
+      <h2 class="section-title">Навыки и стек</h2>
+      <p class="section-lead">Технологии, которые использую в продакшн‑проектах и pet‑проектах.</p>
+      <div class="grid grid-2 top-gap">
+        <div class="stack-group">
+          <h3>Frontend</h3>
+          <div class="stack-tags">
+            <span class="tag">HTML5 / CSS3 / Adaptive</span>
+            <span class="tag">JavaScript / TypeScript</span>
+            <span class="tag">React / Vue</span>
+            <span class="tag">Tailwind / SCSS</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <h3>Backend</h3>
+          <div class="stack-tags">
+            <span class="tag">Node.js / Express</span>
+            <span class="tag">REST API / JWT</span>
+            <span class="tag">PostgreSQL / MongoDB</span>
+            <span class="tag">Prisma / Mongoose</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section section-border">
+    <div class="container projects-layout">
+      <div class="projects-list">
+        <article class="project-card">
+          <h3>Aviator — сайт агентства недвижимости</h3>
+          <p>
+            Один из ключевых проектов в моём портфолио — полноценный сайт для агентства недвижимости Aviator.
+            Включает главный экран со спецпредложением, блок услуг, каталог объектов, раздел новостей и форму заявки.
+            Вся вёрстка выполнена с нуля вручную: адаптивная сетка, кастомные компоненты и продуманный UI без использования готовых шаблонов.
+            Также представлен рядом как пример.
+          </p>
+          <div class="project-meta">HTML · CSS · JS</div>
+        </article>
+
+        <article class="project-card">
+          <h3>Full-stack корпоративный сайт</h3>
+          <p>
+            Full-stack разработанный корпоративный сайт для торгового центра: навигация по этажам и арендаторам, расписание мероприятий,
+            блок акций и контактная информация. Реализована многосекционная структура с упором на
+            удобство посетителей и быстрый доступ к нужной информации.
+          </p>
+          <div class="project-meta">HTML · CSS · JS</div>
+        </article>
+      </div>
+
+      <div class="project-preview">
+        <div class="preview-window">
+          <div class="preview-scroll">
+            <img src="assets/nova-home.png" alt="Главная страница сайта агентства недвижимости AVIATOR" />
+          </div>
+        </div>
+        <p class="preview-hint">
+          Наведи курсор на окно, чтобы расширить предпросмотр и проскроллить страницу.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container contacts-grid">
+      <div>
+        <h2 class="section-title">Контакты</h2>
+        <p class="section-lead">
+          Напиши, как лучше с тобой связаться и какой формат интересен:
+          частичная, проектная работа или стажировка.
+        </p>
+        <ul class="contact-list">
+          <li> Email:
+            <a href="mailto:waynoway068@gmail.com">waynoway068@gmail.com</a>
+          </li>
+          <li> Telegram:
+            <a href="https://t.me/champagnxx" target="_blank" rel="noopener noreferrer">
+              @champagnxx
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <label>Имя
+          <input type="text" name="name" placeholder="Как к вам обращаться?" required />
+        </label>
+        <label>E‑mail или Telegram
+          <input type="text" name="contact" placeholder="@username или email" required />
+        </label>
+        <label>Кратко о задаче
+          <textarea name="message" rows="3"
+                    placeholder="Например: нужен лендинг / веб‑приложение..." required></textarea>
+        </label>
+        <button type="submit" class="btn">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 · Full‑stack / Frontend разработчик</span>
+    <span>Этот сайт  — портфолио Saint.</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✓</div>
+    <h3>Заявка отправлена!</h3>
+    <p>Свяжусь с вами в ближайшее время.</p>
+    <button class="btn" onclick="closeModal()">Закрыть</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
