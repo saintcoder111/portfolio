@@ -176,3 +176,4 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('successModal').classList.add('active');
     });
   }
+});
