@@ -35,6 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 0; i < 3; i++) addParticle(e.clientX, e.clientY);
   });
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   function randBetween(a, b) { return a + Math.random() * (b - a); }
 
   function addParticle(x, y) {
@@ -98,14 +100,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (particles.length > COUNT + 30) particles.splice(0, particles.length - COUNT);
 
-    requestAnimationFrame(draw);
+    // Users who prefer reduced motion get a single static frame.
+    if (!reduceMotion.matches) requestAnimationFrame(draw);
   }
 
   draw();
 
+  const modal = document.getElementById('successModal');
+  let lastFocused = null;
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function onModalKeydown(e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      window.closeModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = Array.from(modal.querySelectorAll(FOCUSABLE));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openModal() {
+    lastFocused = document.activeElement;
+    modal.classList.add('active');
+    modal.removeAttribute('inert');
+    modal.setAttribute('aria-hidden', 'false');
+    document.addEventListener('keydown', onModalKeydown);
+    const btn = modal.querySelector('button');
+    if (btn) btn.focus();
+  }
+
   window.closeModal = function () {
-    document.getElementById('successModal').classList.remove('active');
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
+    document.removeEventListener('keydown', onModalKeydown);
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   };
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) window.closeModal();
+  });
 
   const form = document.getElementById('contactForm');
   if (form) {
@@ -173,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       form.reset();
       contactInput.setCustomValidity('');
-      document.getElementById('successModal').classList.add('active');
+      openModal();
     });
   }
 });

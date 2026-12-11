@@ -8,37 +8,17 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<div class="modal" id="callback-modal">
-    <div class="modal-backdrop"></div>
-    <div class="modal-content modal-content-wide">
-        <button class="modal-close" data-modal-close>&times;</button>
-        <h2 class="modal-title">Заказать звонок</h2>
-        <div id="modal-form-slot"></div>
-    </div>
-</div>
-
-<div class="modal" id="callback-success">
-    <div class="modal-backdrop"></div>
-    <div class="modal-content modal-success">
-        <button class="modal-close" data-modal-close>&times;</button>
-        <h2>Ожидайте звонка</h2>
-        <p>Наш сотрудник вам перезвонит в ближайшее время.</p>
-        <div class="success-icon">
-            <img src="../icons8-одобрено.gif" alt="Успешно">
-        </div>
-    </div>
-</div>
-
 <body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
 
-<header class="topbar">
+<header class="topbar" aria-label="Верхняя панель">
     <div class="container topbar-inner">
-        <div class="topbar-links">
+        <nav class="topbar-links" aria-label="О компании">
             <a href="#about">О компании</a>
             <a href="../reviews/reviews.html">Отзывы</a>
             <div class="career-dropdown">
-                <a href="#" class="career-trigger">Карьера</a>
-                <div class="career-menu">
+                <button type="button" class="career-trigger" aria-expanded="false" aria-controls="career-menu" aria-haspopup="true">Карьера</button>
+                <div class="career-menu" id="career-menu">
                     <div class="career-menu-inner">
                         <a href="#">Работа в AVIATOR</a>
                         <a href="#">Вакансии на карте</a>
@@ -48,7 +28,7 @@
                 </div>
             </div>
             <a href="../offices/offices.html">Наши офисы</a>
-        </div>
+        </nav>
 
         <div class="topbar-right">
             <a href="tel:+74950000000" class="topbar-phone">+7 (495) 000‑00‑00</a>
@@ -59,16 +39,18 @@
 
 <header class="main-header">
     <div class="container main-header-inner">
-        <div class="logo">AVIATOR<span>Недвижимость</span></div>
-        <nav class="main-nav">
+        <div class="logo" aria-label="AVIATOR Недвижимость" role="img">AVIATOR<span aria-hidden="true">Недвижимость</span></div>
+        <nav class="main-nav" aria-label="Основная навигация">
             <a href="#catalog">Каталог продажи</a>
             <a href="../rent/rent.html">Арендовать недвижимость</a>
             <a href="#newbuild">Новостройки</a>
             <a href="#country">Коттеджные поселки</a>
             <a href="#commercial">Коммерческая</a>
-</nav>
-
+        </nav>
+    </div>
 </header>
+
+<main id="main" tabindex="-1">
 
 <section class="hero hero-exchange">
     <div class="container hero-inner">
@@ -84,14 +66,14 @@
        <div class="hero-panel">
     <h2>Кому помогает AVIATOR</h2>
 
-    <div class="hero-tabs" id="client-tabs">
-        <button class="hero-tab hero-tab-active" data-target="buyers">Покупателям</button>
-        <button class="hero-tab" data-target="owners">Владельцам</button>
-        <button class="hero-tab" data-target="renters">Арендаторам</button>
-        <button class="hero-tab" data-target="developers">Застройщикам</button>
+    <div class="hero-tabs" id="client-tabs" role="tablist" aria-label="Кому помогает AVIATOR">
+        <button type="button" class="hero-tab hero-tab-active" role="tab" id="client-tab-buyers" data-target="buyers" aria-selected="true" aria-controls="client-panel-buyers">Покупателям</button>
+        <button type="button" class="hero-tab" role="tab" id="client-tab-owners" data-target="owners" aria-selected="false" aria-controls="client-panel-owners" tabindex="-1">Владельцам</button>
+        <button type="button" class="hero-tab" role="tab" id="client-tab-renters" data-target="renters" aria-selected="false" aria-controls="client-panel-renters" tabindex="-1">Арендаторам</button>
+        <button type="button" class="hero-tab" role="tab" id="client-tab-developers" data-target="developers" aria-selected="false" aria-controls="client-panel-developers" tabindex="-1">Застройщикам</button>
     </div>
 
-    <ul class="hero-list hero-list-active" data-tab="buyers">
+    <ul class="hero-list hero-list-active" data-tab="buyers" role="tabpanel" id="client-panel-buyers" aria-labelledby="client-tab-buyers">
         <li>Покупка квартир и комнат</li>
         <li>Квартиры в новостройках</li>
         <li>Загородная недвижимость</li>
@@ -101,7 +83,7 @@
         <li>Возврат налогов</li>
     </ul>
 
-    <ul class="hero-list" data-tab="owners">
+    <ul class="hero-list" data-tab="owners" role="tabpanel" id="client-panel-owners" aria-labelledby="client-tab-owners" aria-hidden="true">
         <li>Продать квартиру, комнату</li>
         <li>Загородная недвижимость</li>
         <li>Обмен квартир</li>
@@ -112,14 +94,14 @@
         <li>Коммерческая недвижимость</li>
     </ul>
 
-    <ul class="hero-list" data-tab="renters">
+    <ul class="hero-list" data-tab="renters" role="tabpanel" id="client-panel-renters" aria-labelledby="client-tab-renters" aria-hidden="true">
         <li>Квартиры и комнаты</li>
         <li>Аренда коттеджей</li>
         <li>Нежилые помещения</li>
     </ul>
 
 
-    <ul class="hero-list" data-tab="developers">
+    <ul class="hero-list" data-tab="developers" role="tabpanel" id="client-panel-developers" aria-labelledby="client-tab-developers" aria-hidden="true">
         <li>Девелоперский консалтинг загородной недвижимости</li>
         <li>Управление продажами коттеджного поселка</li>
         <li>Управление продажами жилого комплекса</li>
@@ -175,61 +157,61 @@
             <h2>Каталог недвижимости AVIATOR</h2>
         </div>
 
-        <div class="tabs" id="catalog-tabs">
-            <button class="tab tab-active" data-target="secondary">Квартиры и комнаты</button>
-            <button class="tab" data-target="newbuild">Новостройки</button>
-            <button class="tab" data-target="rent">Аренда квартир и комнат</button>
-            <button class="tab" data-target="country">Загородная</button>
-            <button class="tab" data-target="commercial">Коммерческая</button>
+        <div class="tabs" id="catalog-tabs" role="tablist" aria-label="Категории каталога">
+            <button type="button" class="tab tab-active" role="tab" id="catalog-tab-secondary" data-target="secondary" aria-selected="true" aria-controls="catalog-panel-secondary">Квартиры и комнаты</button>
+            <button type="button" class="tab" role="tab" id="catalog-tab-newbuild" data-target="newbuild" aria-selected="false" aria-controls="catalog-panel-newbuild" tabindex="-1">Новостройки</button>
+            <button type="button" class="tab" role="tab" id="catalog-tab-rent" data-target="rent" aria-selected="false" aria-controls="catalog-panel-rent" tabindex="-1">Аренда квартир и комнат</button>
+            <button type="button" class="tab" role="tab" id="catalog-tab-country" data-target="country" aria-selected="false" aria-controls="catalog-panel-country" tabindex="-1">Загородная</button>
+            <button type="button" class="tab" role="tab" id="catalog-tab-commercial" data-target="commercial" aria-selected="false" aria-controls="catalog-panel-commercial" tabindex="-1">Коммерческая</button>
         </div>
 
         <!-- Описание вкладок -->
-        <p class="catalog-desc catalog-desc-active" data-tab="secondary">
+        <p class="catalog-desc catalog-desc-active" data-tab="secondary" id="catalog-desc-secondary">
             Предлагаем квартиры и комнаты на вторичном рынке во всех районах Москвы и Подмосковья.
         </p>
 
-        <p class="catalog-desc" data-tab="newbuild">
+        <p class="catalog-desc" data-tab="newbuild" id="catalog-desc-newbuild">
             Квартиры в надёжных новостройках Москвы и области от ведущих застройщиков.
         </p>
 
-        <p class="catalog-desc" data-tab="rent">
+        <p class="catalog-desc" data-tab="rent" id="catalog-desc-rent">
             Аренда квартир и комнат любого класса во всех районах Москвы и Подмосковья.
         </p>
 
-        <p class="catalog-desc" data-tab="country">
+        <p class="catalog-desc" data-tab="country" id="catalog-desc-country">
             Участки, дома и коттеджи во всех направлениях Подмосковья.
         </p>
 
-        <p class="catalog-desc" data-tab="commercial">
+        <p class="catalog-desc" data-tab="commercial" id="catalog-desc-commercial">
             Офисные, торговые и складские помещения в бизнес-центрах Москвы.
         </p>
 
         <!-- ВКЛАДКА: Квартиры и комнаты -->
-        <div class="catalog-list catalog-list-active" data-tab="secondary">
+        <div class="catalog-list catalog-list-active" data-tab="secondary" role="tabpanel" id="catalog-panel-secondary" aria-labelledby="catalog-tab-secondary" aria-describedby="catalog-desc-secondary">
             <div class="cards cards-4">
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">1‑комн. кв., Москва, Рябиновая ул., д. 45, к. 2</a>
                         <p class="card-price">4 650 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">1‑комн. кв., Москва, Новопресненский пер., д. 7, к. 2</a>
                         <p class="card-price">5 500 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">1‑комн. кв., Москва, Первомайская ул., д. 126</a>
                         <p class="card-price">6 500 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">1‑комн. кв., Москва, Подъёмная ул., д. 14</a>
                         <p class="card-price">7 000 000 ₽</p>
@@ -239,31 +221,31 @@
         </div>
 
         <!-- ВКЛАДКА: Новостройки -->
-        <div class="catalog-list" data-tab="newbuild">
+        <div class="catalog-list" data-tab="newbuild" role="tabpanel" id="catalog-panel-newbuild" aria-labelledby="catalog-tab-newbuild" aria-describedby="catalog-desc-newbuild">
             <div class="cards cards-4">
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Москва, Зорге ул., д. 1, ЖК «Рихард»</a>
                         <p class="card-price">Цена по запросу</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Мытищи, Стрелковый 1‑й пер., ЖК «Мытищи Парк»</a>
                         <p class="card-price">от 6 000 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Тучково, Московская ул., ЖК «Московреский»</a>
                         <p class="card-price">от 4 800 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Москва, Маршала Рыбалко ул., ЖК «Маршал»</a>
                         <p class="card-price">от 21 600 000 ₽</p>
@@ -273,31 +255,31 @@
         </div>
 
         <!-- ВКЛАДКА: Аренда -->
-        <div class="catalog-list" data-tab="rent">
+        <div class="catalog-list" data-tab="rent" role="tabpanel" id="catalog-panel-rent" aria-labelledby="catalog-tab-rent" aria-describedby="catalog-desc-rent">
             <div class="cards cards-4">
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">1‑комн. кв., Чечёрский проезд</a>
                         <p class="card-price">35 000 ₽ / мес</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">3‑комн. кв., Смоленский 1‑й пер.</a>
                         <p class="card-price">220 000 ₽ / мес</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">3‑комн. кв., пр‑кт Маршала Жукова</a>
                         <p class="card-price">350 000 ₽ / мес</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">3‑комн. кв., Комсомольский пр‑кт</a>
                         <p class="card-price">230 000 ₽ / мес</p>
@@ -307,24 +289,24 @@
         </div>
 
         <!-- ВКЛАДКА: Загородная -->
-        <div class="catalog-list" data-tab="country">
+        <div class="catalog-list" data-tab="country" role="tabpanel" id="catalog-panel-country" aria-labelledby="catalog-tab-country" aria-describedby="catalog-desc-country">
             <div class="cards cards-4">
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">КП Новорижский, участок / коттедж</a>
                         <p class="card-price">Цена по запросу</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">КП Ренессанс Парк, коттедж</a>
                         <p class="card-price">от 130 000 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">КП Резиденция Булатово, коттедж</a>
                         <p class="card-price">от 16 600 000 ₽</p>
@@ -334,31 +316,31 @@
         </div>
 
         <!-- ВКЛАДКА: Коммерческая -->
-        <div class="catalog-list" data-tab="commercial">
+        <div class="catalog-list" data-tab="commercial" role="tabpanel" id="catalog-panel-commercial" aria-labelledby="catalog-tab-commercial" aria-describedby="catalog-desc-commercial">
             <div class="cards cards-4">
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Торговля и сервис, 680 м², м. Речной вокзал</a>
                         <p class="card-price">258 000 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Торговля и сервис, 398 м², м. Нагатинская</a>
                         <p class="card-price">220 000 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Свободного назначения, 492 м², м. Электрозаводская</a>
                         <p class="card-price">206 000 000 ₽</p>
                     </div>
                 </article>
                 <article class="card">
-                    <div class="card-image placeholder">Фото</div>
+                    <div class="card-image placeholder" aria-hidden="true">Фото</div>
                     <div class="card-body">
                         <a href="#" class="card-title">Свободного назначения, 222 м², м. Лубянка</a>
                         <p class="card-price">200 000 000 ₽</p>
@@ -376,8 +358,9 @@
             <h2>Дайджест новостей AVIATOR</h2>
             <p>Аналитика рынка, мнения экспертов, мероприятия, акции и спецпредложения.</p>
         </div>
-        <form class="digest-form">
-            <input type="email" placeholder="Ваш e‑mail" required>
+        <form class="digest-form" aria-label="Подписка на дайджест">
+            <label for="digest-email" class="visually-hidden">Ваш e‑mail</label>
+            <input type="email" id="digest-email" name="email" autocomplete="email" placeholder="Ваш e‑mail" required>
             <button class="btn" type="submit">Подписаться</button>
         </form>
     </div>
@@ -409,12 +392,12 @@
                 <li>Адрес: Москва, ул. Примерная, д. 3</li>
             </ul>
         </div>
-        <form class="contact-form" id="main-contact-form">
+        <form class="contact-form" id="main-contact-form" aria-label="Заявка в AVIATOR">
             <label>Имя
-                <input type="text" required placeholder="Как к вам обращаться?">
+                <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться?">
             </label>
             <label>Телефон
-                 <input type="tel" name="phone" required placeholder="+7 ___ ___‑__‑__">
+                 <input type="tel" name="phone" autocomplete="tel" required placeholder="+7 ___ ___‑__‑__">
             </label>
 
             <label>Услуга
@@ -434,6 +417,7 @@
         </form>
     </div>
 </section>
+</main>
 
 <footer class="footer">
     <div class="container footer-inner">
@@ -448,12 +432,33 @@
         <div class="footer-col">
             <p>AVIATOR в социальных сетях:</p>
             <div class="footer-socials">
-                <a href="#">VK</a>
-                <a href="#">TG</a>
+                <a href="#" aria-label="AVIATOR во ВКонтакте">VK</a>
+                <a href="#" aria-label="AVIATOR в Telegram">TG</a>
             </div>
         </div>
     </div>
 </footer>
+<div class="modal" id="callback-modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-content-wide" role="dialog" aria-modal="true" aria-labelledby="callback-modal-title">
+        <button type="button" class="modal-close" data-modal-close aria-label="Закрыть окно"><span aria-hidden="true">&times;</span></button>
+        <h2 class="modal-title" id="callback-modal-title">Заказать звонок</h2>
+        <div id="modal-form-slot"></div>
+    </div>
+</div>
+
+<div class="modal" id="callback-success" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-success" role="alertdialog" aria-modal="true" aria-labelledby="callback-success-title" aria-describedby="callback-success-desc">
+        <button type="button" class="modal-close" data-modal-close aria-label="Закрыть окно"><span aria-hidden="true">&times;</span></button>
+        <h2 id="callback-success-title">Ожидайте звонка</h2>
+        <p id="callback-success-desc">Наш сотрудник вам перезвонит в ближайшее время.</p>
+        <div class="success-icon">
+            <img src="../icons8-одобрено.gif" alt="">
+        </div>
+    </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

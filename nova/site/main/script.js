@@ -1,4 +1,31 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // ---------- Accessible tabs helpers ----------
+    function setSelectedTab(buttons, selected) {
+        buttons.forEach(btn => {
+            const isSelected = btn === selected;
+            btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+    }
+
+    // Arrow / Home / End keyboard navigation inside a tablist (activates on focus).
+    function enableTabKeyboard(buttons) {
+        const list = Array.from(buttons);
+        list.forEach((btn, i) => {
+            btn.addEventListener('keydown', (e) => {
+                let next = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = list[(i + 1) % list.length];
+                else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = list[(i - 1 + list.length) % list.length];
+                else if (e.key === 'Home') next = list[0];
+                else if (e.key === 'End') next = list[list.length - 1];
+                if (!next) return;
+                e.preventDefault();
+                next.focus();
+                next.click();
+            });
+        });
+    }
+
     const tabButtons = document.querySelectorAll('.hero-tab');
     const lists = document.querySelectorAll('.hero-list');
 
@@ -6,18 +33,57 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', () => {
             tabButtons.forEach(btn => btn.classList.remove('hero-tab-active'));
             button.classList.add('hero-tab-active');
+            setSelectedTab(tabButtons, button);
 
             const target = button.dataset.target;
 
             lists.forEach(list => {
                 if (list.dataset.tab === target) {
                     list.classList.add('hero-list-active');
+                    list.removeAttribute('aria-hidden');
                 } else {
                     list.classList.remove('hero-list-active');
+                    list.setAttribute('aria-hidden', 'true');
                 }
             });
         });
     });
+
+    enableTabKeyboard(tabButtons);
+
+    // ---------- Career dropdown ----------
+    const careerDropdown = document.querySelector('.career-dropdown');
+    const careerTrigger = careerDropdown ? careerDropdown.querySelector('.career-trigger') : null;
+
+    if (careerDropdown && careerTrigger) {
+        const setCareerOpen = (open) => {
+            careerDropdown.classList.toggle('career-open', open);
+            careerTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        careerTrigger.addEventListener('click', () => {
+            setCareerOpen(careerTrigger.getAttribute('aria-expanded') !== 'true');
+        });
+
+        careerDropdown.addEventListener('mouseenter', () => setCareerOpen(true));
+        careerDropdown.addEventListener('mouseleave', () => setCareerOpen(false));
+
+        careerDropdown.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && careerTrigger.getAttribute('aria-expanded') === 'true') {
+                e.preventDefault();
+                setCareerOpen(false);
+                careerTrigger.focus();
+            }
+        });
+
+        careerDropdown.addEventListener('focusout', (e) => {
+            if (!careerDropdown.contains(e.relatedTarget)) setCareerOpen(false);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!careerDropdown.contains(e.target)) setCareerOpen(false);
+        });
+    }
 
     const scrollToCatalogBtn = document.querySelector('.hero-actions .btn.btn-outline');
     const catalogSection = document.getElementById('catalog');
@@ -48,14 +114,65 @@ document.addEventListener('DOMContentLoaded', () => {
     const mainForm = document.getElementById('main-contact-form');
     const originalFormParent = mainForm ? mainForm.parentElement : null;
 
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const pageRegions = document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link');
+    let activeModal = null;
+    let lastFocused = null;
+
+    function trapFocus(e) {
+        if (!activeModal) return;
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAllModals();
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        const items = Array.from(activeModal.querySelectorAll(FOCUSABLE))
+            .filter(el => el.offsetParent !== null);
+        if (!items.length) {
+            e.preventDefault();
+            return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+        }
+    }
+
+    document.addEventListener('keydown', trapFocus);
+
     function openModal(modal) {
         if (!modal) return;
+        if (!activeModal) lastFocused = document.activeElement;
+        if (activeModal && activeModal !== modal) {
+            activeModal.classList.remove('modal-open');
+            activeModal.setAttribute('aria-hidden', 'true');
+        }
         modal.classList.add('modal-open');
+        modal.setAttribute('aria-hidden', 'false');
+        pageRegions.forEach(el => el.setAttribute('inert', ''));
+        activeModal = modal;
+
+        const firstField = modal.querySelector('input, select, textarea');
+        const target = firstField || modal.querySelector('.modal-close');
+        if (target) target.focus();
     }
 
     function closeModal(modal) {
-        if (!modal) return;
+        if (!modal || !modal.classList.contains('modal-open')) return;
         modal.classList.remove('modal-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (activeModal === modal) {
+            activeModal = null;
+            pageRegions.forEach(el => el.removeAttribute('inert'));
+            if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+            lastFocused = null;
+        }
     }
 
     if (callbackOpen && modalCallback && mainForm && modalFormSlot) {
@@ -74,24 +191,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function closeAllModals() {
+        if (originalFormParent && mainForm && !originalFormParent.contains(mainForm)) {
+            originalFormParent.appendChild(mainForm);
+        }
+        closeModal(modalCallback);
+        closeModal(modalSuccess);
+    }
+
     document.querySelectorAll('[data-modal-close]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (originalFormParent && mainForm && !originalFormParent.contains(mainForm)) {
-                originalFormParent.appendChild(mainForm);
-            }
-            closeModal(modalCallback);
-            closeModal(modalSuccess);
-        });
+        btn.addEventListener('click', closeAllModals);
     });
 
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-        backdrop.addEventListener('click', () => {
-            if (originalFormParent && mainForm && !originalFormParent.contains(mainForm)) {
-                originalFormParent.appendChild(mainForm);
-            }
-            closeModal(modalCallback);
-            closeModal(modalSuccess);
-        });
+        backdrop.addEventListener('click', closeAllModals);
     });
 
     const phoneInput = mainForm ? mainForm.querySelector('input[name="phone"]') : null;
@@ -164,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (originalFormParent && !originalFormParent.contains(mainForm)) {
                 originalFormParent.appendChild(mainForm);
             }
-            closeModal(modalCallback);
             openModal(modalSuccess);
 
             setTimeout(() => {
@@ -207,6 +319,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const toast = document.createElement('div');
             toast.className = 'toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
             toast.textContent = 'Вы подписаны на дайджест новостей AVIATOR';
             document.body.appendChild(toast);
 
@@ -251,6 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         catalogTabButtons.forEach(btn => btn.classList.remove('tab-active'));
         targetBtn.classList.add('tab-active');
+        setSelectedTab(catalogTabButtons, targetBtn);
 
         catalogLists.forEach(list => {
             if (list.dataset.tab === target) {
@@ -326,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', () => {
             catalogTabButtons.forEach(btn => btn.classList.remove('tab-active'));
             button.classList.add('tab-active');
+            setSelectedTab(catalogTabButtons, button);
 
             const target = button.dataset.target;
 
@@ -371,6 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+
+    enableTabKeyboard(catalogTabButtons);
 
     const initialList = document.querySelector('.catalog-list.catalog-list-active');
     if (initialList) {
