@@ -7,13 +7,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="bg-layer"></div>
-<canvas id="particles-canvas"></canvas>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="bg-layer" aria-hidden="true"></div>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="container header-inner">
-    <div class="logo">Saint</div>
-    <nav class="main-nav">
+    <a href="#top" class="logo" aria-label="Saint — на главную">Saint</a>
+    <nav class="main-nav" aria-label="Основная навигация">
       <a href="#about">Обо мне</a>
       <a href="#skills">Навыки</a>
       <a href="#projects">Проекты</a>
@@ -23,7 +24,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div>
@@ -98,7 +99,8 @@
     </div>
   </section>
 
-  <section id="projects" class="section section-border">
+  <section id="projects" class="section section-border" aria-labelledby="projects-title">
+    <h2 class="visually-hidden" id="projects-title">Проекты</h2>
     <div class="container projects-layout">
       <div class="projects-list">
         <article class="project-card">
@@ -125,12 +127,12 @@
 
       <div class="project-preview">
         <div class="preview-window">
-          <div class="preview-scroll">
+          <div class="preview-scroll" tabindex="0" role="region" aria-label="Предпросмотр сайта AVIATOR, прокручиваемая область">
             <img src="assets/nova-home.png" alt="Главная страница сайта агентства недвижимости AVIATOR" />
           </div>
         </div>
         <p class="preview-hint">
-          Наведи курсор на окно, чтобы расширить предпросмотр и проскроллить страницу.
+          Наведи курсор на окно (или перейди к нему клавишей Tab), чтобы расширить предпросмотр и проскроллить страницу.
         </p>
       </div>
     </div>
@@ -149,16 +151,16 @@
             <a href="mailto:waynoway068@gmail.com">waynoway068@gmail.com</a>
           </li>
           <li> Telegram:
-            <a href="https://t.me/champagnxx" target="_blank" rel="noopener noreferrer">
+            <a href="https://t.me/champagnxx" target="_blank" rel="noopener noreferrer" aria-label="Telegram @champagnxx (откроется в новой вкладке)">
               @champagnxx
             </a>
           </li>
         </ul>
       </div>
 
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm" aria-label="Форма обратной связи">
         <label>Имя
-          <input type="text" name="name" placeholder="Как к вам обращаться?" required />
+          <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться?" required />
         </label>
         <label>E‑mail или Telegram
           <input type="text" name="contact" placeholder="@username или email" required />
@@ -180,12 +182,12 @@
   </div>
 </footer>
 
-<div class="modal-overlay" id="successModal">
-  <div class="modal-box">
-    <div class="modal-icon">✓</div>
-    <h3>Заявка отправлена!</h3>
-    <p>Свяжусь с вами в ближайшее время.</p>
-    <button class="btn" onclick="closeModal()">Закрыть</button>
+<div class="modal-overlay" id="successModal" aria-hidden="true" inert>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="successModalTitle" aria-describedby="successModalDesc">
+    <div class="modal-icon" aria-hidden="true">✓</div>
+    <h2 id="successModalTitle">Заявка отправлена!</h2>
+    <p id="successModalDesc">Свяжусь с вами в ближайшее время.</p>
+    <button type="button" class="btn" onclick="closeModal()">Закрыть</button>
   </div>
 </div>
 
