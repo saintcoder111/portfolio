@@ -289,7 +289,7 @@ main { padding: 28px 0 40px; }
     .contact-link {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 70%;
     }
   }
 }
