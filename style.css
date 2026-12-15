@@ -283,7 +283,17 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   gap: 24px;
-  align-items: flex-start;
+  align-items: stretch;
+}
+
+.projects-layout > .project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.projects-layout > .project-card .project-meta {
+  margin-top: auto;
 }
 
 .projects-list {
@@ -326,6 +336,7 @@ main {
   font-weight: 600;
   color: #e5e7eb;
   margin-bottom: 10px;
+  padding-top: 11px;
 }
 
 .projects-grid {
@@ -495,6 +506,10 @@ main {
   .projects-layout,
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-title {
+    padding-top: 0;
   }
 
   .site-header {
