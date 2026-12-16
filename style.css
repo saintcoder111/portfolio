@@ -144,7 +144,7 @@ main { padding: 28px 0 40px; }
 
 .about-grid .section-lead { max-width: none; font-size: 15px; }
 
-.pill-row { display: flex; flex-direction: column; counter-reset: pill; border-top: 1px solid #1f2937; }
+.pill-row { display: flex; flex-direction: column; counter-reset: pill; border-top: 1px solid #1f2937; margin-top: 14px; }
 
 .pill {
   counter-increment: pill;
@@ -327,6 +327,7 @@ main { padding: 28px 0 40px; }
   .main-nav { display: none; }
   .hero-grid, .contact-links, .grid-2, .projects-layout, .projects-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
   .about-grid { gap: 28px; }
+  .pill-row { margin-top: 0; }
   .preview-title { padding-top: 0; }
   .site-header { position: static; }
   .preview-window { height: 220px; }
